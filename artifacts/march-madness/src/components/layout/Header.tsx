@@ -23,8 +23,7 @@ export function Header() {
           <nav className="hidden md:flex items-center gap-8">
             <a href="#bracket" className="text-sm font-semibold text-muted-foreground hover:text-white transition-colors">Bracket</a>
             <a href="#teams" className="text-sm font-semibold text-muted-foreground hover:text-white transition-colors">Teams</a>
-            <a href="#schedule" className="text-sm font-semibold text-muted-foreground hover:text-white transition-colors">Schedule</a>
-            <a href="#standings" className="text-sm font-semibold text-muted-foreground hover:text-white transition-colors">Standings</a>
+            
           </nav>
 
           <div className="flex items-center">

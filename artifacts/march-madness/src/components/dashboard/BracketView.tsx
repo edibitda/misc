@@ -1,51 +1,109 @@
-import { GAMES, TEAMS, type Game } from "@/lib/data";
+import { REGIONS, FINAL_FOUR, CHAMPIONSHIP, TEAM_NICKNAMES, type Matchup, type Region } from "@/lib/data";
 import { clsx } from "clsx";
 
-function MatchupCard({ game }: { game: Game }) {
-  const homeTeam = TEAMS[game.homeTeamId];
-  const awayTeam = TEAMS[game.awayTeamId];
+function TeamRow({ seed, name, score, isWinner, highlight }: {
+  seed: number;
+  name: string;
+  score?: number;
+  isWinner: boolean;
+  highlight?: "red" | "purple";
+}) {
+  const nickname = TEAM_NICKNAMES[name];
+  return (
+    <div className={clsx(
+      "flex items-center justify-between px-2 py-1 text-xs",
+      isWinner && "font-bold",
+      highlight === "red" && "bg-red-900/40 border-l-2 border-red-500",
+      highlight === "purple" && "bg-purple-900/30 border-l-2 border-purple-400",
+      !highlight && ""
+    )}>
+      <div className="flex items-center gap-1.5 min-w-0 flex-1">
+        <span className={clsx(
+          "w-5 text-center font-mono text-[10px] shrink-0",
+          highlight === "red" ? "text-red-400" : highlight === "purple" ? "text-purple-400" : "text-white/40"
+        )}>{seed}</span>
+        <span className={clsx(
+          "truncate",
+          isWinner ? "text-white" : "text-white/60",
+          highlight === "red" && "text-red-200 font-semibold",
+          highlight === "purple" && "text-purple-200"
+        )} title={nickname ? `${name} — "${nickname}"` : name}>
+          {name}
+        </span>
+      </div>
+      <span className={clsx(
+        "font-mono ml-2 w-6 text-right shrink-0",
+        isWinner && highlight === "red" ? "text-red-400" : isWinner ? "text-white" : "text-white/40"
+      )}>
+        {score ?? "-"}
+      </span>
+    </div>
+  );
+}
 
-  const homeWon = game.status === "FINAL" && (game.homeScore || 0) > (game.awayScore || 0);
-  const awayWon = game.status === "FINAL" && (game.awayScore || 0) > (game.homeScore || 0);
+function MatchupCard({ matchup, compact }: { matchup: Matchup; compact?: boolean }) {
+  const w1 = matchup.status === "FINAL" && (matchup.score1 || 0) > (matchup.score2 || 0);
+  const w2 = matchup.status === "FINAL" && (matchup.score2 || 0) > (matchup.score1 || 0);
 
   return (
-    <div className="relative bg-card/80 border border-white/10 rounded-lg p-3 w-64 shadow-lg hover:border-primary/30 hover:bg-card transition-all z-10">
-      <div className="absolute -top-2.5 left-3 bg-background px-2 text-[10px] font-bold text-muted-foreground tracking-widest uppercase rounded border border-white/10">
-        {game.status === "LIVE" ? (
-          <span className="text-primary flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" /> LIVE
-          </span>
-        ) : game.status}
+    <div className={clsx(
+      "border border-white/10 rounded bg-card/60",
+      compact ? "w-[170px]" : "w-[190px]"
+    )}>
+      <TeamRow
+        seed={matchup.team1.seed}
+        name={matchup.team1.name}
+        score={matchup.score1}
+        isWinner={w1}
+        highlight={matchup.team1.highlight}
+      />
+      <div className="h-px bg-white/10" />
+      <TeamRow
+        seed={matchup.team2.seed}
+        name={matchup.team2.name}
+        score={matchup.score2}
+        isWinner={w2}
+        highlight={matchup.team2.highlight}
+      />
+    </div>
+  );
+}
+
+function RoundColumn({ matchups, label, compact }: { matchups: Matchup[]; label: string; compact?: boolean }) {
+  return (
+    <div className="flex flex-col items-center">
+      <div className="text-[10px] font-bold uppercase tracking-widest text-white/30 mb-3 whitespace-nowrap">{label}</div>
+      <div className="flex flex-col justify-around h-full gap-2">
+        {matchups.map((m, i) => (
+          <MatchupCard key={i} matchup={m} compact={compact} />
+        ))}
       </div>
+    </div>
+  );
+}
 
-      <div className="flex flex-col gap-2 mt-2">
-        {/* Home Team */}
-        <div className={clsx("flex items-center justify-between p-1.5 rounded", homeWon ? "bg-white/5" : "")}>
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-muted-foreground w-4">{homeTeam?.seed || '-'}</span>
-            <span className={clsx("font-semibold text-sm", homeWon ? "text-white" : "text-white/70")}>
-              {homeTeam?.school || 'TBD'}
-            </span>
+function RegionBracket({ region }: { region: Region }) {
+  const { round64, round32, sweet16, elite8 } = region.matchups;
+
+  return (
+    <div className="mb-10">
+      <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
+        <span className="w-2 h-2 rounded-full bg-primary" />
+        {region.name} Region
+      </h3>
+      <div className="overflow-x-auto pb-2">
+        <div className="flex gap-6 items-center min-w-fit">
+          <RoundColumn matchups={round64} label="Rd of 64" compact />
+          <div className="flex flex-col gap-1 text-white/10">
+            {[...Array(4)].map((_, i) => <div key={i} className="text-lg">→</div>)}
           </div>
-          <span className={clsx("font-mono text-sm", homeWon ? "text-primary font-bold" : "text-white/50")}>
-            {game.homeScore !== null ? game.homeScore : '-'}
-          </span>
-        </div>
-
-        {/* Divider */}
-        <div className="h-px w-full bg-white/5" />
-
-        {/* Away Team */}
-        <div className={clsx("flex items-center justify-between p-1.5 rounded", awayWon ? "bg-white/5" : "")}>
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-muted-foreground w-4">{awayTeam?.seed || '-'}</span>
-            <span className={clsx("font-semibold text-sm", awayWon ? "text-white" : "text-white/70")}>
-              {awayTeam?.school || 'TBD'}
-            </span>
+          <RoundColumn matchups={round32} label="Rd of 32" compact />
+          <div className="flex flex-col gap-1 text-white/10">
+            {[...Array(2)].map((_, i) => <div key={i} className="text-lg">→</div>)}
           </div>
-          <span className={clsx("font-mono text-sm", awayWon ? "text-primary font-bold" : "text-white/50")}>
-            {game.awayScore !== null ? game.awayScore : '-'}
-          </span>
+          <RoundColumn matchups={sweet16} label="Sweet 16" />
+          <div className="text-white/10 text-lg">→</div>
+          <RoundColumn matchups={elite8} label="Elite 8" />
         </div>
       </div>
     </div>
@@ -53,72 +111,61 @@ function MatchupCard({ game }: { game: Game }) {
 }
 
 export function BracketView() {
-  const quarterfinals = GAMES.filter(g => g.round === "Quarterfinals");
-  const semifinals = GAMES.filter(g => g.round === "Semifinals");
-  const finals = GAMES.filter(g => g.round === "Championship");
+  const ff1Winner = (FINAL_FOUR[0].score1 || 0) > (FINAL_FOUR[0].score2 || 0);
+  const ff2Winner = (FINAL_FOUR[1].score1 || 0) > (FINAL_FOUR[1].score2 || 0);
+  const champWinner = (CHAMPIONSHIP.score1 || 0) > (CHAMPIONSHIP.score2 || 0);
 
   return (
-    <div className="w-full overflow-x-auto pb-8 pt-4 hide-scrollbar">
-      <div className="min-w-[900px] flex justify-between items-center gap-8 relative px-4">
-        
-        {/* Connection Lines (Abstracted for simplicity in a flex layout) */}
-        <svg className="absolute inset-0 w-full h-full pointer-events-none z-0" style={{ minHeight: '600px' }}>
-          {/* We use CSS borders instead for reliable responsive connections where possible, 
-              but abstracting the bracket lines visually is often cleaner in pure React without heavy calc.
-              Adding some decorative background lines to simulate a bracket structure. */}
-          <path d="M 280 150 L 320 150 L 320 220 L 360 220" stroke="rgba(255,255,255,0.1)" strokeWidth="2" fill="none" />
-          <path d="M 280 450 L 320 450 L 320 380 L 360 380" stroke="rgba(255,255,255,0.1)" strokeWidth="2" fill="none" />
-          <path d="M 630 220 L 670 220 L 670 300 L 710 300" stroke="rgba(255,255,255,0.1)" strokeWidth="2" fill="none" />
-          <path d="M 630 380 L 670 380 L 670 300 L 710 300" stroke="rgba(255,255,255,0.1)" strokeWidth="2" fill="none" />
-        </svg>
-
-        {/* Round 1 */}
-        <div className="flex flex-col gap-16 w-64 z-10">
-          <div className="text-center mb-4">
-            <h4 className="font-display text-primary tracking-widest uppercase text-sm">Round of 8</h4>
-          </div>
-          
-          {/* UConn Bye Slot */}
-          <div className="relative bg-card/40 border border-white/5 rounded-lg p-3 w-64 opacity-70 border-dashed">
-             <div className="text-xs text-muted-foreground uppercase text-center py-4 tracking-widest font-bold">
-               #2 UConn (BYE)
-             </div>
-          </div>
-
-          {quarterfinals.map(game => (
-            <MatchupCard key={game.id} game={game} />
-          ))}
+    <div className="space-y-8">
+      <div className="flex flex-wrap gap-2 mb-4">
+        <div className="flex items-center gap-2 text-xs">
+          <div className="w-4 h-3 bg-red-900/40 border-l-2 border-red-500 rounded-sm" />
+          <span className="text-white/60">Our Teams</span>
         </div>
-
-        {/* Round 2 */}
-        <div className="flex flex-col justify-around gap-24 w-64 h-full z-10">
-          <div className="text-center mb-4">
-            <h4 className="font-display text-primary tracking-widest uppercase text-sm">Semifinals</h4>
-          </div>
-          {semifinals.map(game => (
-            <MatchupCard key={game.id} game={game} />
-          ))}
+        <div className="flex items-center gap-2 text-xs">
+          <div className="w-4 h-3 bg-purple-900/30 border-l-2 border-purple-400 rounded-sm" />
+          <span className="text-white/60">13-16 Seeds (West / Midwest / South)</span>
         </div>
+      </div>
 
-        {/* Round 3 */}
-        <div className="flex flex-col justify-center w-64 z-10 h-full">
-          <div className="text-center mb-4">
-            <h4 className="font-display text-primary tracking-widest uppercase text-sm">Championship</h4>
-          </div>
-          {finals.map(game => (
-            <div key={game.id} className="transform scale-110">
-              <MatchupCard game={game} />
+      {REGIONS.map((region) => (
+        <RegionBracket key={region.name} region={region} />
+      ))}
+
+      <div className="border-t border-white/10 pt-8">
+        <h3 className="text-xl font-bold text-white mb-6 text-center flex items-center justify-center gap-2">
+          <TrophyIcon />
+          Final Four & Championship
+        </h3>
+        <div className="flex flex-col items-center gap-6">
+          <div className="flex gap-8 flex-wrap justify-center">
+            <div className="text-center">
+              <div className="text-[10px] font-bold uppercase tracking-widest text-white/30 mb-2">Semifinal 1</div>
+              <div className="text-[10px] text-white/20 mb-1">East vs West</div>
+              <MatchupCard matchup={FINAL_FOUR[0]} />
             </div>
-          ))}
-          
-          <div className="mt-8 text-center">
-            <div className="w-16 h-16 mx-auto rounded-full border-2 border-dashed border-white/20 flex items-center justify-center text-white/20 mb-3">
-              <TrophyIcon />
+            <div className="text-center">
+              <div className="text-[10px] font-bold uppercase tracking-widest text-white/30 mb-2">Semifinal 2</div>
+              <div className="text-[10px] text-white/20 mb-1">South vs Midwest</div>
+              <MatchupCard matchup={FINAL_FOUR[1]} />
             </div>
-            <span className="text-sm font-bold text-muted-foreground tracking-widest uppercase">2026 Champion</span>
+          </div>
+          <div className="text-white/10 text-lg">↓</div>
+          <div className="text-center">
+            <div className="text-[10px] font-bold uppercase tracking-widest text-primary mb-2">Championship</div>
+            <div className="transform scale-110">
+              <MatchupCard matchup={CHAMPIONSHIP} />
+            </div>
+            <div className="mt-4 text-center">
+              <div className="w-12 h-12 mx-auto rounded-full border-2 border-primary/40 flex items-center justify-center text-primary mb-2">
+                <TrophyIcon />
+              </div>
+              <span className="text-sm font-bold text-primary tracking-wider uppercase">
+                {champWinner ? CHAMPIONSHIP.team1.name : CHAMPIONSHIP.team2.name} — 2026 Champions
+              </span>
+            </div>
           </div>
         </div>
-
       </div>
     </div>
   );
@@ -126,6 +173,6 @@ export function BracketView() {
 
 function TrophyIcon() {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinelinejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
   );
 }
