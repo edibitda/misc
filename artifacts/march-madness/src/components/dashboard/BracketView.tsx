@@ -91,20 +91,35 @@ function MatchupCard({ matchup, mirrored, width }: { matchup: Matchup; mirrored?
   return (
     <div className={clsx(
       "border rounded-sm",
-      allEmpty ? "border-white/60 bg-white/[0.02]" : "border-white/60 bg-[#1a1a2e]/80",
+      allEmpty ? "border-white/15 bg-white/[0.02]" : "border-white/20 bg-[#1a1a2e]/80",
     )} style={{ width: width || "155px" }}>
       <TeamRow team={matchup.team1} score={matchup.score1} isWinner={w1} mirrored={mirrored} />
-      <div className="h-px bg-white/60" />
+      <div className="h-px bg-white/15" />
       <TeamRow team={matchup.team2} score={matchup.score2} isWinner={w2} mirrored={mirrored} />
     </div>
   );
 }
 
-function RoundColumn({ matchups, mirrored, width }: { matchups: Matchup[]; mirrored?: boolean; width?: string }) {
+function ConnectorLines({ count, mirrored }: { count: number; mirrored: boolean }) {
   return (
-    <div className="flex flex-col justify-around h-full" style={{ gap: `${Math.max(2, 44 / matchups.length)}px` }}>
-      {matchups.map((m, i) => (
-        <MatchupCard key={i} matchup={m} mirrored={mirrored} width={width} />
+    <div className="flex flex-col justify-around h-full" style={{ width: "20px" }}>
+      {Array.from({ length: count }).map((_, i) => (
+        <div key={i} className="flex flex-col items-stretch relative" style={{ flex: 1 }}>
+          <div className="absolute top-1/4 bottom-1/4" style={{
+            [mirrored ? 'right' : 'left']: 0,
+            width: '10px',
+            borderTop: '1px solid rgba(255,255,255,0.25)',
+            borderBottom: '1px solid rgba(255,255,255,0.25)',
+            [mirrored ? 'borderRight' : 'borderLeft']: 'none',
+            [mirrored ? 'borderLeft' : 'borderRight']: '1px solid rgba(255,255,255,0.25)',
+          }} />
+          <div className="absolute top-1/2" style={{
+            [mirrored ? 'left' : 'right']: 0,
+            width: '10px',
+            height: '1px',
+            background: 'rgba(255,255,255,0.25)',
+          }} />
+        </div>
       ))}
     </div>
   );
@@ -114,14 +129,40 @@ function RegionHalf({ regionName, mirrored }: { regionName: string; mirrored: bo
   const region = REGIONS.find(r => r.name === regionName)!;
   const { round64, round32, sweet16, elite8 } = region.matchups;
 
-  const rounds = [
-    { matchups: round64, w: "155px" },
-    { matchups: round32, w: "140px" },
-    { matchups: sweet16, w: "140px" },
-    { matchups: elite8, w: "140px" },
+  const roundsWithConnectors = [
+    { matchups: round64, w: "155px", connectNext: 8 },
+    { matchups: round32, w: "140px", connectNext: 4 },
+    { matchups: sweet16, w: "140px", connectNext: 2 },
+    { matchups: elite8, w: "140px", connectNext: 0 },
   ];
 
-  const orderedRounds = mirrored ? [...rounds].reverse() : rounds;
+  if (mirrored) roundsWithConnectors.reverse();
+
+  const elements: React.ReactNode[] = [];
+  roundsWithConnectors.forEach((round, i) => {
+    const isOriginalFirst = mirrored ? i === roundsWithConnectors.length - 1 : i === 0;
+    const isOriginalLast = mirrored ? i === 0 : i === roundsWithConnectors.length - 1;
+
+    if (mirrored && !isOriginalLast && round.connectNext > 0) {
+      elements.push(
+        <ConnectorLines key={`conn-before-${i}`} count={round.connectNext / 2} mirrored={mirrored} />
+      );
+    }
+
+    elements.push(
+      <div key={`round-${i}`} className="flex flex-col justify-around h-full" style={{ gap: `${Math.max(2, 44 / round.matchups.length)}px` }}>
+        {round.matchups.map((m, j) => (
+          <MatchupCard key={j} matchup={m} mirrored={mirrored} width={round.w} />
+        ))}
+      </div>
+    );
+
+    if (!mirrored && !isOriginalLast && round.connectNext > 0) {
+      elements.push(
+        <ConnectorLines key={`conn-after-${i}`} count={round.connectNext / 2} mirrored={mirrored} />
+      );
+    }
+  });
 
   return (
     <div className="flex flex-col">
@@ -132,10 +173,8 @@ function RegionHalf({ regionName, mirrored }: { regionName: string; mirrored: bo
         <span className="w-1.5 h-1.5 rounded-full bg-primary" />
         <span className="text-white/50">{region.name}</span>
       </div>
-      <div className={clsx("flex gap-3 items-stretch", mirrored && "justify-end")} style={{ minHeight: "420px" }}>
-        {orderedRounds.map((round, i) => (
-          <RoundColumn key={i} matchups={round.matchups} mirrored={mirrored} width={round.w} />
-        ))}
+      <div className={clsx("flex items-stretch", mirrored && "justify-end")} style={{ minHeight: "420px", gap: "2px" }}>
+        {elements}
       </div>
     </div>
   );

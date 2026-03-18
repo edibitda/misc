@@ -61,7 +61,7 @@ export const REGIONS: Region[] = [
         { team1: t(2, "UConn", "East"), team2: t(15, "Furman", "East"), status: "UPCOMING" },
       ],
       round32: [
-        upcoming(t(1, "Duke", "East"), t(8, "—", "East")),
+        upcoming(t(1, "—", "East"), t(8, "—", "East")),
         upcoming(t(4, "—", "East"), t(5, "—", "East")),
         upcoming(t(3, "—", "East"), t(6, "—", "East")),
         upcoming(t(2, "—", "East"), t(7, "—", "East")),
