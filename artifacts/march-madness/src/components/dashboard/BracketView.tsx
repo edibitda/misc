@@ -31,7 +31,7 @@ function TeamRow({ team, score, isWinner, mirrored }: {
   if (isEmpty) {
     return (
       <div className={clsx("flex items-center h-[22px] px-1.5 text-[10px]", mirrored && "flex-row-reverse")}>
-        <span className="text-white/10 italic text-[9px]">TBD</span>
+        <span className="text-white/20 italic text-[9px]">TBD</span>
       </div>
     );
   }
@@ -91,10 +91,10 @@ function MatchupCard({ matchup, mirrored, width }: { matchup: Matchup; mirrored?
   return (
     <div className={clsx(
       "border rounded-sm",
-      allEmpty ? "border-white/5 bg-white/[0.015]" : "border-white/15 bg-[#1a1a2e]/80",
+      allEmpty ? "border-white/15 bg-white/[0.02]" : "border-white/20 bg-[#1a1a2e]/80",
     )} style={{ width: width || "155px" }}>
       <TeamRow team={matchup.team1} score={matchup.score1} isWinner={w1} mirrored={mirrored} />
-      <div className="h-px bg-white/10" />
+      <div className="h-px bg-white/15" />
       <TeamRow team={matchup.team2} score={matchup.score2} isWinner={w2} mirrored={mirrored} />
     </div>
   );

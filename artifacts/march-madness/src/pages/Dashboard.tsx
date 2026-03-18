@@ -3,6 +3,7 @@ import { Header } from "@/components/layout/Header";
 import { Hero } from "@/components/dashboard/Hero";
 import { BracketView } from "@/components/dashboard/BracketView";
 import { TeamCards } from "@/components/dashboard/TeamCard";
+import { GameSchedule } from "@/components/dashboard/GameSchedule";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -38,7 +39,6 @@ export default function Dashboard() {
               <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4 border-b border-white/10 pb-6">
                 <div>
                   <h2 className="text-3xl md:text-4xl font-bold text-white">Full Tournament Bracket</h2>
-                  <p className="text-muted-foreground mt-2">All 64 teams across four regions — the complete path to the 2026 championship.</p>
                 </div>
               </div>
             </div>
@@ -48,10 +48,16 @@ export default function Dashboard() {
             </div>
           </motion.section>
 
+          <motion.section variants={itemVariants} id="schedule" className="scroll-mt-24">
+            <div className="mb-10 border-b border-white/10 pb-6">
+              <h2 className="text-3xl md:text-4xl font-bold text-white">Game Schedule</h2>
+            </div>
+            <GameSchedule />
+          </motion.section>
+
           <motion.section variants={itemVariants} id="teams" className="scroll-mt-24">
             <div className="mb-10 border-b border-white/10 pb-6">
               <h2 className="text-3xl md:text-4xl font-bold text-white">Our Teams</h2>
-              <p className="text-muted-foreground mt-2">The seven teams we're tracking in this year's tournament.</p>
             </div>
             <TeamCards />
           </motion.section>

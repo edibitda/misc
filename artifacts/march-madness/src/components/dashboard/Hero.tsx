@@ -4,7 +4,6 @@ import { ChevronDown } from "lucide-react";
 export function Hero() {
   return (
     <section className="relative w-full min-h-[45vh] flex flex-col justify-center overflow-hidden border-b border-white/10">
-      {/* Background Image & Overlay */}
       <div className="absolute inset-0 z-0">
         <img 
           src={`${import.meta.env.BASE_URL}images/hero-bg.png`}
@@ -27,14 +26,10 @@ export function Hero() {
             <span className="text-xs font-bold uppercase tracking-wider text-primary">Live Tournament Data</span>
           </div>
           
-          <h1 className="text-5xl sm:text-7xl lg:text-8xl font-display font-bold text-white mb-6 leading-[1.1]">
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-white to-white/60">THE FIRM'S</span>
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-primary via-red-500 to-orange-500 drop-shadow-[0_0_30px_rgba(204,0,0,0.4)]">MADNESS</span>
+          <h1 className="text-5xl sm:text-7xl lg:text-8xl font-display font-bold text-white mb-10 leading-[1.1]">
+            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-white to-white/60">BAIN WEST COAST</span>
+            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-primary via-red-500 to-orange-500 drop-shadow-[0_0_30px_rgba(204,0,0,0.4)]">MARCH MADNESS</span>
           </h1>
-          
-          <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl font-sans leading-relaxed mb-10">
-            Welcome to the 2026 Bain & Company collegiate simulation. Seven elite teams. Seven unhinged nicknames. One data-driven champion. Track the bracket, analyze the stats, and watch the chaos unfold.
-          </p>
 
           <div className="flex flex-wrap items-center gap-4">
             <a 
