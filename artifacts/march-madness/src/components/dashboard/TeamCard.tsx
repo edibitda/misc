@@ -1,4 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
+import { getLogoUrl } from "@/lib/data";
 
 const OUR_TEAMS = [
   { seed: 2, school: "UConn", nickname: "Unhinged Unit", region: "East", record: "31-3", ppg: 81.5, rpg: 38.6, apg: 18.5 },
@@ -9,6 +10,22 @@ const OUR_TEAMS = [
   { seed: 8, school: "Villanova", nickname: "Vigilant Vigilantes", region: "West", record: "18-15", ppg: 70.8, rpg: 34.9, apg: 12.8 },
   { seed: 10, school: "Santa Clara", nickname: "Swishy Shooters", region: "Midwest", record: "20-13", ppg: 76.9, rpg: 38.5, apg: 14.8 },
 ];
+
+function SchoolLogo({ name }: { name: string }) {
+  const url = getLogoUrl(name);
+  if (!url) return null;
+  return (
+    <img
+      src={url}
+      alt={name}
+      width={36}
+      height={36}
+      loading="lazy"
+      className="shrink-0 object-contain"
+      onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+    />
+  );
+}
 
 export function TeamCards() {
   return (
@@ -23,6 +40,7 @@ export function TeamCards() {
                   <span className="flex items-center justify-center w-8 h-8 rounded-md bg-red-900/30 border border-red-500/30 text-sm font-bold text-red-400">
                     {team.seed}
                   </span>
+                  <SchoolLogo name={team.school} />
                   <h3 className="text-xl font-bold text-white uppercase tracking-wide">
                     {team.school}
                   </h3>

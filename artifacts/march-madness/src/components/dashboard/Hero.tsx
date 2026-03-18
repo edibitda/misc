@@ -39,10 +39,10 @@ export function Hero() {
               View Bracket
             </a>
             <a 
-              href="#standings"
+              href="#schedule"
               className="px-8 py-4 rounded-xl font-bold bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-all duration-300"
             >
-              Firm Leaderboard
+              Game Schedule
             </a>
           </div>
         </motion.div>
