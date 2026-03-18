@@ -23,25 +23,27 @@ export type Region = {
 };
 
 const OUR_TEAMS = [
-  "UConn", "Kansas", "Saint Mary's", "Ohio St", "Clemson", "Villanova", "Santa Clara"
+  "UConn", "Kansas", "Saint Mary's", "Ohio St.", "Clemson", "Villanova", "Santa Clara"
 ];
 
-function h(name: string): "red" | "purple" | undefined {
-  if (OUR_TEAMS.includes(name)) return "red";
-  return undefined;
+function isOurTeam(name: string): boolean {
+  return OUR_TEAMS.includes(name);
 }
 
-function purpleWestMidwestSouth(seed: number, region: string): "purple" | undefined {
-  if (seed >= 13 && (region === "West" || region === "Midwest" || region === "South")) return "purple";
-  return undefined;
+function isPurple(seed: number, region: string): boolean {
+  return seed >= 13 && (region === "West" || region === "Midwest" || region === "South");
 }
 
 function t(seed: number, name: string, region: string): BracketTeam {
   return {
     seed,
     name,
-    highlight: h(name) || purpleWestMidwestSouth(seed, region),
+    highlight: isOurTeam(name) ? "red" : isPurple(seed, region) ? "purple" : undefined,
   };
+}
+
+function upcoming(t1: BracketTeam, t2: BracketTeam): Matchup {
+  return { team1: t1, team2: t2, status: "UPCOMING" };
 }
 
 export const REGIONS: Region[] = [
@@ -49,27 +51,27 @@ export const REGIONS: Region[] = [
     name: "East",
     matchups: {
       round64: [
-        { team1: t(1, "Duke", "East"), team2: t(16, "Fairleigh Dickinson", "East"), score1: 88, score2: 55, status: "FINAL" },
-        { team1: t(8, "Ohio St", "East"), team2: t(9, "Memphis", "East"), score1: 74, score2: 70, status: "FINAL" },
-        { team1: t(5, "Michigan St", "East"), team2: t(12, "Drake", "East"), score1: 72, score2: 65, status: "FINAL" },
-        { team1: t(4, "Marquette", "East"), team2: t(13, "Vermont", "East"), score1: 78, score2: 61, status: "FINAL" },
-        { team1: t(6, "BYU", "East"), team2: t(11, "UC Irvine", "East"), score1: 67, score2: 63, status: "FINAL" },
-        { team1: t(3, "Baylor", "East"), team2: t(14, "Colgate", "East"), score1: 85, score2: 62, status: "FINAL" },
-        { team1: t(7, "Dayton", "East"), team2: t(10, "New Mexico", "East"), score1: 71, score2: 68, status: "FINAL" },
-        { team1: t(2, "UConn", "East"), team2: t(15, "Oral Roberts", "East"), score1: 92, score2: 58, status: "FINAL" },
+        { team1: t(1, "Duke", "East"), team2: t(16, "Siena", "East"), status: "UPCOMING" },
+        { team1: t(8, "Ohio St.", "East"), team2: t(9, "TCU", "East"), status: "UPCOMING" },
+        { team1: t(5, "St. John's", "East"), team2: t(12, "Northern Iowa", "East"), status: "UPCOMING" },
+        { team1: t(4, "Kansas", "East"), team2: t(13, "Cal Baptist", "East"), status: "UPCOMING" },
+        { team1: t(6, "Louisville", "East"), team2: t(11, "South Florida", "East"), status: "UPCOMING" },
+        { team1: t(3, "Michigan St.", "East"), team2: t(14, "North Dakota St.", "East"), status: "UPCOMING" },
+        { team1: t(7, "UCLA", "East"), team2: t(10, "UCF", "East"), status: "UPCOMING" },
+        { team1: t(2, "UConn", "East"), team2: t(15, "Furman", "East"), status: "UPCOMING" },
       ],
       round32: [
-        { team1: t(1, "Duke", "East"), team2: t(8, "Ohio St", "East"), score1: 82, score2: 76, status: "FINAL" },
-        { team1: t(5, "Michigan St", "East"), team2: t(4, "Marquette", "East"), score1: 68, score2: 73, status: "FINAL" },
-        { team1: t(6, "BYU", "East"), team2: t(3, "Baylor", "East"), score1: 61, score2: 79, status: "FINAL" },
-        { team1: t(7, "Dayton", "East"), team2: t(2, "UConn", "East"), score1: 64, score2: 87, status: "FINAL" },
+        upcoming(t(1, "Duke", "East"), t(8, "—", "East")),
+        upcoming(t(4, "—", "East"), t(5, "—", "East")),
+        upcoming(t(3, "—", "East"), t(6, "—", "East")),
+        upcoming(t(2, "—", "East"), t(7, "—", "East")),
       ],
       sweet16: [
-        { team1: t(1, "Duke", "East"), team2: t(4, "Marquette", "East"), score1: 76, score2: 70, status: "FINAL" },
-        { team1: t(3, "Baylor", "East"), team2: t(2, "UConn", "East"), score1: 69, score2: 81, status: "FINAL" },
+        upcoming(t(1, "—", "East"), t(4, "—", "East")),
+        upcoming(t(3, "—", "East"), t(2, "—", "East")),
       ],
       elite8: [
-        { team1: t(1, "Duke", "East"), team2: t(2, "UConn", "East"), score1: 72, score2: 78, status: "FINAL" },
+        upcoming(t(1, "—", "East"), t(2, "—", "East")),
       ],
     },
   },
@@ -77,27 +79,27 @@ export const REGIONS: Region[] = [
     name: "West",
     matchups: {
       round64: [
-        { team1: t(1, "Gonzaga", "West"), team2: t(16, "Grambling", "West"), score1: 91, score2: 52, status: "FINAL" },
-        { team1: t(8, "Missouri", "West"), team2: t(9, "Xavier", "West"), score1: 66, score2: 70, status: "FINAL" },
-        { team1: t(5, "San Diego St", "West"), team2: t(12, "Liberty", "West"), score1: 64, score2: 59, status: "FINAL" },
-        { team1: t(4, "Auburn", "West"), team2: t(13, "Iona", "West"), score1: 83, score2: 61, status: "FINAL" },
-        { team1: t(6, "Iowa St", "West"), team2: t(11, "VCU", "West"), score1: 72, score2: 66, status: "FINAL" },
-        { team1: t(3, "Texas Tech", "West"), team2: t(14, "Montana St", "West"), score1: 80, score2: 55, status: "FINAL" },
-        { team1: t(7, "Saint Mary's", "West"), team2: t(10, "Santa Clara", "West"), score1: 75, score2: 71, status: "FINAL" },
-        { team1: t(2, "Arizona", "West"), team2: t(15, "Robert Morris", "West"), score1: 89, score2: 56, status: "FINAL" },
+        { team1: t(1, "Arizona", "West"), team2: t(16, "LIU", "West"), status: "UPCOMING" },
+        { team1: t(8, "Villanova", "West"), team2: t(9, "Utah St.", "West"), status: "UPCOMING" },
+        { team1: t(5, "Wisconsin", "West"), team2: t(12, "High Point", "West"), status: "UPCOMING" },
+        { team1: t(4, "Arkansas", "West"), team2: t(13, "Hawaii", "West"), status: "UPCOMING" },
+        { team1: t(6, "BYU", "West"), team2: t(11, "Texas/NC St.", "West"), status: "UPCOMING" },
+        { team1: t(3, "Gonzaga", "West"), team2: t(14, "Kennesaw St.", "West"), status: "UPCOMING" },
+        { team1: t(7, "Miami (FL)", "West"), team2: t(10, "Missouri", "West"), status: "UPCOMING" },
+        { team1: t(2, "Purdue", "West"), team2: t(15, "Queens", "West"), status: "UPCOMING" },
       ],
       round32: [
-        { team1: t(1, "Gonzaga", "West"), team2: t(9, "Xavier", "West"), score1: 84, score2: 68, status: "FINAL" },
-        { team1: t(5, "San Diego St", "West"), team2: t(4, "Auburn", "West"), score1: 63, score2: 71, status: "FINAL" },
-        { team1: t(6, "Iowa St", "West"), team2: t(3, "Texas Tech", "West"), score1: 67, score2: 74, status: "FINAL" },
-        { team1: t(7, "Saint Mary's", "West"), team2: t(2, "Arizona", "West"), score1: 70, score2: 73, status: "FINAL" },
+        upcoming(t(1, "—", "West"), t(8, "—", "West")),
+        upcoming(t(4, "—", "West"), t(5, "—", "West")),
+        upcoming(t(3, "—", "West"), t(6, "—", "West")),
+        upcoming(t(2, "—", "West"), t(7, "—", "West")),
       ],
       sweet16: [
-        { team1: t(1, "Gonzaga", "West"), team2: t(4, "Auburn", "West"), score1: 79, score2: 72, status: "FINAL" },
-        { team1: t(3, "Texas Tech", "West"), team2: t(2, "Arizona", "West"), score1: 65, score2: 71, status: "FINAL" },
+        upcoming(t(1, "—", "West"), t(4, "—", "West")),
+        upcoming(t(3, "—", "West"), t(2, "—", "West")),
       ],
       elite8: [
-        { team1: t(1, "Gonzaga", "West"), team2: t(2, "Arizona", "West"), score1: 74, score2: 69, status: "FINAL" },
+        upcoming(t(1, "—", "West"), t(2, "—", "West")),
       ],
     },
   },
@@ -105,27 +107,27 @@ export const REGIONS: Region[] = [
     name: "South",
     matchups: {
       round64: [
-        { team1: t(1, "Alabama", "South"), team2: t(16, "Stetson", "South"), score1: 95, score2: 58, status: "FINAL" },
-        { team1: t(8, "Clemson", "South"), team2: t(9, "Northwestern", "South"), score1: 72, score2: 68, status: "FINAL" },
-        { team1: t(5, "Wisconsin", "South"), team2: t(12, "Grand Canyon", "South"), score1: 69, score2: 62, status: "FINAL" },
-        { team1: t(4, "Illinois", "South"), team2: t(13, "Morehead St", "South"), score1: 81, score2: 63, status: "FINAL" },
-        { team1: t(6, "Florida", "South"), team2: t(11, "James Madison", "South"), score1: 74, score2: 77, status: "FINAL" },
-        { team1: t(3, "Kentucky", "South"), team2: t(14, "Wagner", "South"), score1: 87, score2: 60, status: "FINAL" },
-        { team1: t(7, "Nevada", "South"), team2: t(10, "Utah St", "South"), score1: 68, score2: 72, status: "FINAL" },
-        { team1: t(2, "North Carolina", "South"), team2: t(15, "Princeton", "South"), score1: 84, score2: 66, status: "FINAL" },
+        { team1: t(1, "Florida", "South"), team2: t(16, "PV A&M/Lehigh", "South"), status: "UPCOMING" },
+        { team1: t(8, "Clemson", "South"), team2: t(9, "Iowa", "South"), status: "UPCOMING" },
+        { team1: t(5, "Vanderbilt", "South"), team2: t(12, "McNeese", "South"), status: "UPCOMING" },
+        { team1: t(4, "Nebraska", "South"), team2: t(13, "Troy", "South"), status: "UPCOMING" },
+        { team1: t(6, "North Carolina", "South"), team2: t(11, "VCU", "South"), status: "UPCOMING" },
+        { team1: t(3, "Illinois", "South"), team2: t(14, "Penn", "South"), status: "UPCOMING" },
+        { team1: t(7, "Saint Mary's", "South"), team2: t(10, "Texas A&M", "South"), status: "UPCOMING" },
+        { team1: t(2, "Houston", "South"), team2: t(15, "Idaho", "South"), status: "UPCOMING" },
       ],
       round32: [
-        { team1: t(1, "Alabama", "South"), team2: t(8, "Clemson", "South"), score1: 80, score2: 71, status: "FINAL" },
-        { team1: t(5, "Wisconsin", "South"), team2: t(4, "Illinois", "South"), score1: 65, score2: 73, status: "FINAL" },
-        { team1: t(11, "James Madison", "South"), team2: t(3, "Kentucky", "South"), score1: 62, score2: 78, status: "FINAL" },
-        { team1: t(10, "Utah St", "South"), team2: t(2, "North Carolina", "South"), score1: 60, score2: 82, status: "FINAL" },
+        upcoming(t(1, "—", "South"), t(8, "—", "South")),
+        upcoming(t(4, "—", "South"), t(5, "—", "South")),
+        upcoming(t(3, "—", "South"), t(6, "—", "South")),
+        upcoming(t(2, "—", "South"), t(7, "—", "South")),
       ],
       sweet16: [
-        { team1: t(1, "Alabama", "South"), team2: t(4, "Illinois", "South"), score1: 77, score2: 71, status: "FINAL" },
-        { team1: t(3, "Kentucky", "South"), team2: t(2, "North Carolina", "South"), score1: 74, score2: 79, status: "FINAL" },
+        upcoming(t(1, "—", "South"), t(4, "—", "South")),
+        upcoming(t(3, "—", "South"), t(2, "—", "South")),
       ],
       elite8: [
-        { team1: t(1, "Alabama", "South"), team2: t(2, "North Carolina", "South"), score1: 70, score2: 75, status: "FINAL" },
+        upcoming(t(1, "—", "South"), t(2, "—", "South")),
       ],
     },
   },
@@ -133,27 +135,27 @@ export const REGIONS: Region[] = [
     name: "Midwest",
     matchups: {
       round64: [
-        { team1: t(1, "Houston", "Midwest"), team2: t(16, "Longwood", "Midwest"), score1: 86, score2: 49, status: "FINAL" },
-        { team1: t(8, "Villanova", "Midwest"), team2: t(9, "TCU", "Midwest"), score1: 71, score2: 67, status: "FINAL" },
-        { team1: t(5, "Creighton", "Midwest"), team2: t(12, "McNeese St", "Midwest"), score1: 78, score2: 66, status: "FINAL" },
-        { team1: t(4, "Kansas", "Midwest"), team2: t(13, "Samford", "Midwest"), score1: 85, score2: 60, status: "FINAL" },
-        { team1: t(6, "Texas A&M", "Midwest"), team2: t(11, "NC State", "Midwest"), score1: 70, score2: 74, status: "FINAL" },
-        { team1: t(3, "Purdue", "Midwest"), team2: t(14, "Oakland", "Midwest"), score1: 82, score2: 76, status: "FINAL" },
-        { team1: t(7, "Indiana", "Midwest"), team2: t(10, "Colorado St", "Midwest"), score1: 66, score2: 63, status: "FINAL" },
-        { team1: t(2, "Tennessee", "Midwest"), team2: t(15, "Kennesaw St", "Midwest"), score1: 90, score2: 55, status: "FINAL" },
+        { team1: t(1, "Michigan", "Midwest"), team2: t(16, "Howard", "Midwest"), status: "UPCOMING" },
+        { team1: t(8, "Georgia", "Midwest"), team2: t(9, "Saint Louis", "Midwest"), status: "UPCOMING" },
+        { team1: t(5, "Texas Tech", "Midwest"), team2: t(12, "Akron", "Midwest"), status: "UPCOMING" },
+        { team1: t(4, "Alabama", "Midwest"), team2: t(13, "Hofstra", "Midwest"), status: "UPCOMING" },
+        { team1: t(6, "Tennessee", "Midwest"), team2: t(11, "SMU/Miami (OH)", "Midwest"), status: "UPCOMING" },
+        { team1: t(3, "Virginia", "Midwest"), team2: t(14, "Wright St.", "Midwest"), status: "UPCOMING" },
+        { team1: t(7, "Kentucky", "Midwest"), team2: t(10, "Santa Clara", "Midwest"), status: "UPCOMING" },
+        { team1: t(2, "Iowa St.", "Midwest"), team2: t(15, "Tennessee St.", "Midwest"), status: "UPCOMING" },
       ],
       round32: [
-        { team1: t(1, "Houston", "Midwest"), team2: t(8, "Villanova", "Midwest"), score1: 78, score2: 65, status: "FINAL" },
-        { team1: t(5, "Creighton", "Midwest"), team2: t(4, "Kansas", "Midwest"), score1: 67, score2: 75, status: "FINAL" },
-        { team1: t(11, "NC State", "Midwest"), team2: t(3, "Purdue", "Midwest"), score1: 64, score2: 80, status: "FINAL" },
-        { team1: t(7, "Indiana", "Midwest"), team2: t(2, "Tennessee", "Midwest"), score1: 63, score2: 77, status: "FINAL" },
+        upcoming(t(1, "—", "Midwest"), t(8, "—", "Midwest")),
+        upcoming(t(4, "—", "Midwest"), t(5, "—", "Midwest")),
+        upcoming(t(3, "—", "Midwest"), t(6, "—", "Midwest")),
+        upcoming(t(2, "—", "Midwest"), t(7, "—", "Midwest")),
       ],
       sweet16: [
-        { team1: t(1, "Houston", "Midwest"), team2: t(4, "Kansas", "Midwest"), score1: 72, score2: 68, status: "FINAL" },
-        { team1: t(3, "Purdue", "Midwest"), team2: t(2, "Tennessee", "Midwest"), score1: 75, score2: 71, status: "FINAL" },
+        upcoming(t(1, "—", "Midwest"), t(4, "—", "Midwest")),
+        upcoming(t(3, "—", "Midwest"), t(2, "—", "Midwest")),
       ],
       elite8: [
-        { team1: t(1, "Houston", "Midwest"), team2: t(3, "Purdue", "Midwest"), score1: 68, score2: 65, status: "FINAL" },
+        upcoming(t(1, "—", "Midwest"), t(2, "—", "Midwest")),
       ],
     },
   },
@@ -162,23 +164,20 @@ export const REGIONS: Region[] = [
 export type FinalFourMatchup = Matchup;
 
 export const FINAL_FOUR: FinalFourMatchup[] = [
-  { team1: t(2, "UConn", "East"), team2: t(1, "Gonzaga", "West"), score1: 83, score2: 76, status: "FINAL" },
-  { team1: t(2, "North Carolina", "South"), team2: t(1, "Houston", "Midwest"), score1: 79, score2: 74, status: "FINAL" },
+  upcoming(t(0, "East Winner", ""), t(0, "West Winner", "")),
+  upcoming(t(0, "South Winner", ""), t(0, "Midwest Winner", "")),
 ];
 
-export const CHAMPIONSHIP: FinalFourMatchup = {
-  team1: t(2, "UConn", "East"),
-  team2: t(2, "North Carolina", "South"),
-  score1: 81,
-  score2: 72,
-  status: "FINAL",
-};
+export const CHAMPIONSHIP: FinalFourMatchup = upcoming(
+  t(0, "TBD", ""),
+  t(0, "TBD", "")
+);
 
 export const TEAM_NICKNAMES: Record<string, string> = {
   "UConn": "Unhinged Unit",
   "Kansas": "Killer Kings",
   "Saint Mary's": "Mary's Mayhem Makers",
-  "Ohio St": "O is for Offense",
+  "Ohio St.": "O is for Offense",
   "Clemson": "Shot Clock Clutchers",
   "Villanova": "Vigilant Vigilantes",
   "Santa Clara": "Swishy Shooters",
