@@ -1,0 +1,18 @@
+packages:
+  "framer-motion": "For smooth, staggered page entry animations and interactive hover states"
+  "clsx": "Utility for conditional classes"
+  "tailwind-merge": "Utility for merging tailwind classes"
+  "lucide-react": "For basketball and UI icons"
+
+images:
+  - path: "artifacts/march-madness/public/images/hero-bg.png"
+    description: "Dark, abstract, premium corporate mesh background with subtle deep red (#CC0000) light leaks, geometric lines, and a subtle dot grid texture. Very dark charcoal base. Suitable for a consulting firm."
+    aspect_ratio: "16:9"
+  - path: "artifacts/march-madness/public/images/logo.png"
+    description: "Minimalist, sharp geometric icon of a compass or modern abstract shape in deep primary red (#CC0000) on a completely transparent background. Professional consulting aesthetic."
+    aspect_ratio: "1:1"
+
+notes:
+  - This is a frontend-only data visualization dashboard.
+  - All tournament data is hardcoded in the frontend.
+  - Using a dark mode default theme to match the bold red aesthetic.
