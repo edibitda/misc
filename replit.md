@@ -94,3 +94,14 @@ Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHea
 ### `scripts` (`@workspace/scripts`)
 
 Utility scripts package. Each script is a `.ts` file in `src/` with a corresponding npm script in `package.json`. Run scripts via `pnpm --filter @workspace/scripts run <script>`. Scripts can import any workspace package (e.g., `@workspace/db`) by adding it as a dependency in `scripts/package.json`.
+
+### `artifacts/march-madness` (`@workspace/march-madness`)
+
+Bain & Company themed March Madness 2026 dashboard. React + Vite + Tailwind + shadcn/ui on dark theme with Bain red (#CC0000).
+
+- **Bracket**: Full 64-team 2x2 layout (East/South flow right, West/Midwest flow left mirrored) converging at Final Four center. University logos from NCAA CDN.
+- **Highlighting**: 7 tracked teams in red (`UConn`, `Kansas`, `Saint Mary's`, `Ohio St.`, `Clemson`, `Villanova`, `Santa Clara`); 13-16 seeds in West/Midwest/South in purple.
+- **Team Cards**: "Our Teams" section with Bain nicknames, stats (PPG/RPG/APG).
+- **Data**: `src/lib/data.ts` — bracket data, logo URL mapping, team nicknames.
+- **Key Components**: `BracketView.tsx` (2x2 bracket), `TeamCard.tsx` (team cards), `Hero.tsx`, `Header.tsx`.
+- Dependencies: framer-motion, clsx, lucide-react, shadcn/ui.

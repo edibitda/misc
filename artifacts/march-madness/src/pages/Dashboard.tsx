@@ -33,15 +33,17 @@ export default function Dashboard() {
           initial="hidden"
           animate="visible"
         >
-          <motion.section variants={itemVariants} id="bracket" className="scroll-mt-24">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4 border-b border-white/10 pb-6">
-              <div>
-                <h2 className="text-3xl md:text-4xl font-bold text-white">Full Tournament Bracket</h2>
-                <p className="text-muted-foreground mt-2">All 64 teams across four regions — the complete path to the 2026 championship.</p>
+          <motion.section variants={itemVariants} id="bracket" className="scroll-mt-24 -mx-4 sm:-mx-6 lg:-mx-8">
+            <div className="px-4 sm:px-6 lg:px-8">
+              <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4 border-b border-white/10 pb-6">
+                <div>
+                  <h2 className="text-3xl md:text-4xl font-bold text-white">Full Tournament Bracket</h2>
+                  <p className="text-muted-foreground mt-2">All 64 teams across four regions — the complete path to the 2026 championship.</p>
+                </div>
               </div>
             </div>
             
-            <div className="bg-card/30 rounded-2xl border border-white/5 p-4 md:p-8">
+            <div className="bg-card/30 border-y border-white/5 px-4 py-6">
               <BracketView />
             </div>
           </motion.section>
