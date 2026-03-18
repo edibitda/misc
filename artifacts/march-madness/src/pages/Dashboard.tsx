@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Header } from "@/components/layout/Header";
+
 import { Hero } from "@/components/dashboard/Hero";
 import { BracketView } from "@/components/dashboard/BracketView";
 import { TeamCards } from "@/components/dashboard/TeamCard";
@@ -23,8 +23,6 @@ const itemVariants = {
 export default function Dashboard() {
   return (
     <div className="min-h-screen bg-background">
-      <Header />
-      
       <main>
         <Hero />
         
