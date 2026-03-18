@@ -62,21 +62,6 @@ export default function Dashboard() {
         </motion.div>
       </main>
 
-      <footer className="border-t border-white/10 bg-black/60 py-12 mt-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-3 opacity-50">
-            <img 
-              src={`${import.meta.env.BASE_URL}images/logo.png`} 
-              alt="Bain Logo" 
-              className="w-6 h-6 object-contain brightness-0 invert"
-            />
-            <span className="font-bold tracking-widest text-white uppercase text-sm">Bain & Company</span>
-          </div>
-          <p className="text-sm text-muted-foreground font-semibold tracking-wider uppercase">
-            Internal Use Only. Confidential Simulation Data.
-          </p>
-        </div>
-      </footer>
     </div>
   );
 }
