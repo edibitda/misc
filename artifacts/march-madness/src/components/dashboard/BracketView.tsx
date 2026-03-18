@@ -91,10 +91,10 @@ function MatchupCard({ matchup, mirrored, width }: { matchup: Matchup; mirrored?
   return (
     <div className={clsx(
       "border rounded-sm",
-      allEmpty ? "border-white/15 bg-white/[0.02]" : "border-white/20 bg-[#1a1a2e]/80",
+      allEmpty ? "border-white/60 bg-white/[0.02]" : "border-white/60 bg-[#1a1a2e]/80",
     )} style={{ width: width || "155px" }}>
       <TeamRow team={matchup.team1} score={matchup.score1} isWinner={w1} mirrored={mirrored} />
-      <div className="h-px bg-white/15" />
+      <div className="h-px bg-white/60" />
       <TeamRow team={matchup.team2} score={matchup.score2} isWinner={w2} mirrored={mirrored} />
     </div>
   );
